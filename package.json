@@ -1,0 +1,17 @@
+{
+  "name": "env-veil",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Redact secret-looking values from dotenv files and JSON dumps.",
+  "author": "int-il",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "redact": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "check": "node --experimental-strip-types --check src/redact.ts && node --experimental-strip-types --check src/cli.ts"
+  }
+}
