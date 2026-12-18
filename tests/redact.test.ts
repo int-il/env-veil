@@ -27,6 +27,10 @@ test('uses custom placeholder', () => {
   assert.equal(output, 'SECRET=***\n');
 });
 
+test('leaves empty secret values alone', () => {
+  assert.equal(redactEnv('SECRET=\n'), 'SECRET=\n');
+});
+
 test('walks nested json', () => {
   const input = { token: 'abc', nested: { password: 'pw', keep: 1 }, list: [{ secret: 'x' }] };
   const output = redactJson(input, { placeholder: '<hidden>' });
